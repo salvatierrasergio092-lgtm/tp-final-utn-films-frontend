@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UTN Films - Catálogo de Películas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-content">
+        <div class="brand">
+          <span class="brand-badge">UTN</span>
+          <h1>Films</h1>
+        </div>
+        <div id="userControls" class="user-controls hidden">
+          <span id="userGreeting" class="user-greeting"></span>
+          <button id="logoutBtn" class="btn btn-outline" type="button">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <section id="authSection" class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button id="tabLogin" class="tab-btn active" type="button">
+              Iniciar sesión
+            </button>
+            <button id="tabRegister" class="tab-btn" type="button">
+              Registrarse
+            </button>
+          </div>
+
+          <form id="loginForm" class="auth-form">
+            <h2>Bienvenido de nuevo</h2>
+            <p class="form-subtitle">
+              Ingresá para administrar tu catálogo de películas.
+            </p>
+
+            <div class="form-group">
+              <label for="loginEmail">Correo electrónico</label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Contraseña</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  placeholder="Ingresá tu contraseña"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="loginPassword"
+                  aria-label="Mostrar u ocultar contraseña"
+                >
+                  <svg
+                    class="icon-eye"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg
+                    class="icon-eye-off hidden"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                    ></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Entrar
+            </button>
+          </form>
+
+          <form id="registerForm" class="auth-form hidden">
+            <h2>Crear cuenta</h2>
+            <p class="form-subtitle">
+              Completá tus datos para empezar a cargar películas.
+            </p>
+
+            <div class="form-group">
+              <label for="registerName">Nombre</label>
+              <input
+                type="text"
+                id="registerName"
+                placeholder="Tu nombre"
+                minlength="2"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="registerEmail">Correo electrónico</label>
+              <input
+                type="email"
+                id="registerEmail"
+                placeholder="tu@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="registerPassword">Contraseña</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="registerPassword"
+                  placeholder="Mín. 6 caracteres, 1 mayúscula y 1 número"
+                  minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  data-target="registerPassword"
+                  aria-label="Mostrar u ocultar contraseña"
+                >
+                  <svg
+                    class="icon-eye"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                    ></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <svg
+                    class="icon-eye-off hidden"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                    ></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Registrarme
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboardSection" class="dashboard hidden">
+        <div class="toolbar">
+          <div class="filters">
+            <input
+              type="search"
+              id="searchTitle"
+              class="input-control"
+              placeholder="Buscar por título..."
+            />
+            <select id="filterGenre" class="input-control">
+              <option value="">Todos los géneros</option>
+              <option value="accion">Acción</option>
+              <option value="aventura">Aventura</option>
+              <option value="ciencia ficcion">Ciencia Ficción</option>
+              <option value="comedia">Comedia</option>
+              <option value="documental">Documental</option>
+              <option value="drama">Drama</option>
+              <option value="fantasia">Fantasía</option>
+              <option value="romance">Romance</option>
+              <option value="suspenso">Suspenso</option>
+              <option value="terror">Terror</option>
+            </select>
+            <button
+              id="clearFiltersBtn"
+              class="btn btn-secondary"
+              type="button"
+            >
+              Limpiar
+            </button>
+          </div>
+
+          <button id="openCreateModalBtn" class="btn btn-primary" type="button">
+            + Nueva película
+          </button>
+        </div>
+
+        <div id="filmsStatus" class="status-message hidden"></div>
+        <div id="filmsGrid" class="films-grid"></div>
+      </section>
+    </main>
+
+    <div id="filmModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modalTitle">Nueva película</h2>
+          <button
+            id="closeModalBtn"
+            class="close-btn"
+            type="button"
+            aria-label="Cerrar"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="filmForm" class="modal-form">
+          <input type="hidden" id="filmId" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="filmTitle">Título *</label>
+              <input
+                type="text"
+                id="filmTitle"
+                placeholder="Ej: El secreto de sus ojos"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="filmYear">Año *</label>
+              <input
+                type="number"
+                id="filmYear"
+                min="1888"
+                max="2030"
+                placeholder="2009"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="filmGenre">Género *</label>
+              <select id="filmGenre" required>
+                <option value="">Seleccionar género</option>
+                <option value="accion">Acción</option>
+                <option value="aventura">Aventura</option>
+                <option value="ciencia ficcion">Ciencia Ficción</option>
+                <option value="comedia">Comedia</option>
+                <option value="documental">Documental</option>
+                <option value="drama">Drama</option>
+                <option value="fantasia">Fantasía</option>
+                <option value="romance">Romance</option>
+                <option value="suspenso">Suspenso</option>
+                <option value="terror">Terror</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filmDirector">Director</label>
+              <input
+                type="text"
+                id="filmDirector"
+                placeholder="Ej: Juan José Campanella"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="filmPoster">URL del póster (opcional)</label>
+            <input
+              type="url"
+              id="filmPoster"
+              placeholder="https://ejemplo.com/poster.jpg"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="filmSynopsis">Sinopsis (opcional)</label>
+            <textarea
+              id="filmSynopsis"
+              rows="3"
+              placeholder="Breve descripción de la película..."
+            ></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelModalBtn" class="btn btn-secondary">
+              Cancelar
+            </button>
+            <button type="submit" id="saveFilmBtn" class="btn btn-primary">
+              Guardar película
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
